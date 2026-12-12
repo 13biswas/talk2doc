@@ -1,12 +1,12 @@
 export const PLANS = {
   FREE: "free",
-  STANDARD: "standard",
-  PRO: "pro",
+  EXPLORER: "explorer",
+  PROFESSIONAL: "professional",
 } as const;
 
 export type PlanType = (typeof PLANS)[keyof typeof PLANS];
 // equivalent to:
-// export type PlanType = "free" | "standard" | "pro";
+// export type PlanType = "free" | "explorer" | "professional";
 
 export interface PlanLimits {
   maxDocs: number;
@@ -22,15 +22,15 @@ export const PLAN_LIMITS: Record<PlanType, PlanLimits> = {
     maxDurationPerSession: 5,
     hasSessionHistory: false,
   },
-  [PLANS.STANDARD]: {
+  [PLANS.EXPLORER]: {
     maxDocs: 10,
     maxSessionsPerMonth: 100,
     maxDurationPerSession: 15,
     hasSessionHistory: true,
   },
-  [PLANS.PRO]: {
+  [PLANS.PROFESSIONAL]: {
     maxDocs: 100,
-    maxSessionsPerMonth: Infinity,
+    maxSessionsPerMonth: 300,
     maxDurationPerSession: 60,
     hasSessionHistory: true,
   },

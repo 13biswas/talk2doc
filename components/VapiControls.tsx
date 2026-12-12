@@ -75,7 +75,7 @@ const VapiControls = ({ doc }: { doc: IDoc }) => {
               alt={doc.title}
               width={120}
               height={180}
-              className="vapi-cover-image !w-[120px] !h-auto"
+              className="vapi-cover-image !w-[120px] !h-[180px] object-cover"
               priority
             />
             <div className="vapi-mic-wrapper relative">

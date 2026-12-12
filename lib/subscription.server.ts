@@ -6,8 +6,8 @@ export const getUserPlan = async (): Promise<PlanType> => {
 
   if (!userId) return PLANS.FREE;
 
-  if (has({ plan: "pro" })) return PLANS.PRO;
-  if (has({ plan: "standard" })) return PLANS.STANDARD;
+  if (has({ plan: "professional" })) return PLANS.PROFESSIONAL;
+  if (has({ plan: "explorer" })) return PLANS.EXPLORER;
 
   return PLANS.FREE;
 };

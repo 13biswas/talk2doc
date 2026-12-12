@@ -17,7 +17,7 @@ const HeroSection = () => {
                 src="/assets/hero-illustration-new.png"
                 alt="talk2doc hero illustration"
                 width={340}
-                height={340}
+                height={255}
                 className="object-contain"
               />
             </div>
@@ -27,7 +27,7 @@ const HeroSection = () => {
                 src="/assets/hero-illustration-new.png"
                 alt="talk2doc hero illustration"
                 width={280}
-                height={280}
+                height={210}
                 className="object-contain"
               />
             </div>

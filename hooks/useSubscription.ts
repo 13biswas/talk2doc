@@ -20,10 +20,10 @@ export const useSubscription = () => {
   let plan: PlanType = PLANS.FREE;
 
   // 1. First Check: Clerk's `has` helper from useAuth
-  if (has?.({ product: "pro" }) || has?.({ plan: "pro" })) {
-    plan = PLANS.PRO;
-  } else if (has?.({ product: "standard" }) || has?.({ plan: "standard" })) {
-    plan = PLANS.STANDARD;
+  if (has?.({ plan: "professional" })) {
+    plan = PLANS.PROFESSIONAL;
+  } else if (has?.({ plan: "explorer" })) {
+    plan = PLANS.EXPLORER;
   }
   // 2. Second Check: Fallback to user public metadata if `has` fails (caching issue)
   else {
@@ -33,10 +33,10 @@ export const useSubscription = () => {
       ?.toString()
       .toLowerCase();
 
-    if (metadataPlan === "pro") {
-      plan = PLANS.PRO;
-    } else if (metadataPlan === "standard") {
-      plan = PLANS.STANDARD;
+    if (metadataPlan === "professional") {
+      plan = PLANS.PROFESSIONAL;
+    } else if (metadataPlan === "explorer") {
+      plan = PLANS.EXPLORER;
     }
   }
 

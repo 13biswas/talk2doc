@@ -106,7 +106,6 @@ export const createDoc = async (data: CreateDoc) => {
       };
     }
 
-    // Todo: Check subscription limits before creating a doc
     const { getUserPlan } = await import("@/lib/subscription.server");
     const { PLAN_LIMITS } = await import("@/lib/subscription-constants");
 
