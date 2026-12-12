@@ -261,7 +261,7 @@ const UploadForm = () => {
 
             {/* 6. Submit Button */}
             <Button type="submit" className="form-btn" disabled={isSubmitting}>
-              Begin Synthesis
+              Upload and Analyze Document
             </Button>
           </form>
         </Form>

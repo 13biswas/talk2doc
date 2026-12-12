@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import {
   IBM_Plex_Serif,
   Mona_Sans,
-  Noto_Sans,
   Playfair_Display,
   Inter,
 } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
+import { ui } from "@clerk/ui";
 
 import Navbar from "@/components/Navbar";
 import "./globals.css";
@@ -57,6 +57,7 @@ export default function RootLayout({
         className={`${ibmPlexSerif.variable} ${monaSans.variable} relative font-sans antialiased`}
       >
         <ClerkProvider
+          ui={ui}
           appearance={{
             variables: {
               colorBackground: "#0b2833",
