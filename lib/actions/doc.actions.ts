@@ -3,6 +3,7 @@
 // including creating docs, checking for existing docs, retrieving docs by slug etc.
 "use server";
 
+import { auth } from "@clerk/nextjs/server";
 import { CreateDoc, TextSegment } from "@/types";
 import { connectToDatabase } from "@/database/mongoose";
 import { escapeRegex, generateSlug, serializeData } from "@/lib/utils";
@@ -12,6 +13,12 @@ import mongoose from "mongoose";
 
 export const getAllDocs = async (search?: string) => {
   try {
+    const { userId } = await auth();
+
+    if (!userId) {
+      return { success: false, error: "Unauthorized" };
+    }
+
     await connectToDatabase();
 
     let query = {};
@@ -41,6 +48,12 @@ export const getAllDocs = async (search?: string) => {
 
 export const getDocBySlug = async (slug: string) => {
   try {
+    const { userId } = await auth();
+
+    if (!userId) {
+      return { success: false, error: "Unauthorized" };
+    }
+
     await connectToDatabase();
 
     const doc = await Doc.findOne({ slug }).lean();
@@ -65,6 +78,12 @@ export const getDocBySlug = async (slug: string) => {
 export const checkDocExists = async (title: string) => {
   // change function name
   try {
+    const { userId } = await auth();
+
+    if (!userId) {
+      return { exists: false, error: "Unauthorized" };
+    }
+
     await connectToDatabase();
 
     const slug = generateSlug(title);
@@ -92,6 +111,12 @@ export const checkDocExists = async (title: string) => {
 
 export const createDoc = async (data: CreateDoc) => {
   try {
+    const { userId } = await auth();
+
+    if (!userId || userId !== data.clerkId) {
+      return { success: false, error: "Unauthorized" };
+    }
+
     await connectToDatabase();
 
     const slug = generateSlug(data.title);
@@ -108,13 +133,6 @@ export const createDoc = async (data: CreateDoc) => {
 
     const { getUserPlan } = await import("@/lib/subscription.server");
     const { PLAN_LIMITS } = await import("@/lib/subscription-constants");
-
-    const { auth } = await import("@clerk/nextjs/server");
-    const { userId } = await auth();
-
-    if (!userId || userId !== data.clerkId) {
-      return { success: false, error: "Unauthorized" };
-    }
 
     const plan = await getUserPlan();
     const limits = PLAN_LIMITS[plan];
@@ -201,6 +219,12 @@ export const searchDocSegments = async (
   limit: number = 5,
 ) => {
   try {
+    const { userId } = await auth();
+
+    if (!userId) {
+      return { success: false, error: "Unauthorized", data: [] };
+    }
+
     await connectToDatabase();
 
     console.log(`Searching for: "${query}" in doc ${docId}`);
