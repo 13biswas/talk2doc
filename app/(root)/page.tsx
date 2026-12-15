@@ -25,7 +25,7 @@ const Page = async ({
         <>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 mb-10">
             <h2 className="text-3xl font-serif font-bold text-[#d7e2e6]">
-              Recent Documents
+              Talk to your Documents
             </h2>
             <Search />
           </div>

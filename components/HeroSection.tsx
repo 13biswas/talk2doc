@@ -16,8 +16,8 @@ const HeroSection = () => {
               <Image
                 src="/assets/hero-illustration-new.png"
                 alt="talk2doc hero illustration"
-                width={340}
-                height={255}
+                width={700}
+                height={350}
                 className="object-contain"
               />
             </div>
@@ -35,9 +35,8 @@ const HeroSection = () => {
             <div className="collections-hero-text">
               <p className="collections-hero-description">
                 Interact with your PDF documents via AI conversations. Ask
-                questions, get summaries, and more.
-                <br className="hidden md:block" />
-                Upload your PDF documents and start chatting with them today!
+                questions, get summaries, and more. Upload your PDF documents
+                and start chatting with them today!
               </p>
               <Link
                 href="/docs/new"
