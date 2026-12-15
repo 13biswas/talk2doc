@@ -855,7 +855,7 @@
 
 /* Subscription panel appear above pricing cards */
 .cl-drawerRoot {
-  z-index: 100 !important;
+  z-index: 1000 !important;
 }
 
 /* Clerk checkout/drawer PRIMARY button text color fix */
