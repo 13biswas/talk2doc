@@ -506,13 +506,13 @@
     @apply text-[26px] md:text-3xl lg:text-4xl font-semibold text-[#d7e2e6] tracking-[-0.02em] leading-[32px] md:leading-[42px] font-serif text-center max-w-3xl;
   }
   .collections-hero-description {
-    @apply text-sm md:text-base text-[#b6c8ce] leading-5 md:leading-6;
+    @apply text-base md:text-lg text-[#b6c8ce] leading-5 md:leading-6;
   }
   .collections-hero-illustration {
     @apply flex items-center justify-center mt-2 lg:hidden;
   }
   .collections-hero-illustration-desktop {
-    @apply hidden lg:flex items-center justify-center flex-1 max-w-[360px];
+    @apply hidden lg:flex items-center justify-center flex-1 max-w-[700px];
   }
   .collections-cta-primary {
     @apply inline-flex items-center justify-center gap-2 bg-[var(--color-brand-highlight)] text-[#001e2b] px-5 py-3 rounded-[10px] font-bold text-base md:text-xl transition-all w-full lg:w-fit;
